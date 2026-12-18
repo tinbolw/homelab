@@ -14,3 +14,9 @@ RUN apt-get update \
     && apt-get install -y --no-install-recommends tofu \
     && tofu version \
     && rm -rf /var/lib/apt/lists/*
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends ansible-core \
+    && rm -rf /var/lib/apt/lists/* \
+    && ansible --version \
+    && ansible-playbook --version
