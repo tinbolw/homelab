@@ -5,7 +5,10 @@
 	},
 	"customizations": {
 		"vscode": {
-			"extensions": ["openai.chatgpt"]
+			"extensions": [
+				"openai.chatgpt",
+				"OpenTofu.vscode-opentofu"
+			]
 		}
 	},
 	"mounts": [
