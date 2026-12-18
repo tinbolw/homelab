@@ -1,4 +1,5 @@
 locals {
+  # TODO: create "vm" block for all vms, and keep debian separate for alpine
   debian-vms = {
     test-opentofu = {
       vm_id = 150
@@ -25,6 +26,7 @@ resource "proxmox_virtual_environment_vm" "vm" {
     ip_config {
       ipv4 {
         address = "${each.value.ip}/24"
+        gateway = "192.168.0.1"
       }
     }
   }
