@@ -5,6 +5,11 @@
 	},
 	"customizations": {
 		"vscode": {
+			"settings": {
+				"ansible.validation.enabled": true,
+				"ansible.validation.lint.enabled": true,
+				"ansible.validation.lint.path": "/usr/bin/ansible-lint"
+			},
 			"extensions": [
 				"openai.chatgpt",
 				"OpenTofu.vscode-opentofu",

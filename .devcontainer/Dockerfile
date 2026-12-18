@@ -18,7 +18,8 @@ RUN install -d -m 0755 /etc/apt/keyrings \
     && rm -rf /var/lib/apt/lists/*
 
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends ansible-core \
+    && apt-get install -y --no-install-recommends ansible-core ansible-lint \
     && rm -rf /var/lib/apt/lists/* \
     && ansible --version \
-    && ansible-playbook --version
+    && ansible-playbook --version \
+    && ansible-lint --version
