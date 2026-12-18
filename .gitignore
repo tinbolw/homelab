@@ -40,3 +40,6 @@ override.tofu.json
 # Ignore CLI configuration files
 .terraformrc
 terraform.rc
+
+# Generated Ansible inventory
+/ansible/inventory.yml
