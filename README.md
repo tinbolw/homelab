@@ -1,12 +1,13 @@
 # Homelab
 
-## Repository Layout
+## Repository layout
 
 ```text
 homelab/
-├── images.tofu          OS Images
-├── main.tofu            # OpenTofu and provider configuration
-├── templates.tofu       VM Templates
-├── variables.tofu
-└── vms.tofu             VMs
+└── opentofu/
+    ├── images.tofu          # OS images
+    ├── main.tofu            # OpenTofu and provider configuration
+    ├── templates.tofu       # VM templates
+    ├── variables.tofu       # Input variables
+    └── vms.tofu             # Virtual machines
 ```
