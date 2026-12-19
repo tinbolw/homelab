@@ -1,5 +1,6 @@
 # Homelab
-
+> [!NOTE]
+> WIP as I test out infrastructure-as-code and migrate my existing homelab.
 ## Repository layout
 
 ```text
