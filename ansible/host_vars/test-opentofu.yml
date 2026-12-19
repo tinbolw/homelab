@@ -1,0 +1,10 @@
+---
+host_packages:
+  - btop
+  - jq
+  - ncdu
+  - docker.io
+  - docker-compose
+
+host_services:
+  - docker
