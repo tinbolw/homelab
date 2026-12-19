@@ -4,10 +4,16 @@
 
 ```text
 homelab/
+├── ansible/
+│   ├── group_vars/           Group-specific variables
+│   ├── host_vars/            Host-specific variables
+│   ├── roles/                Reusable configuration
 └── opentofu/
-    ├── images.tofu          # OS images
-    ├── main.tofu            # OpenTofu and provider configuration
-    ├── templates.tofu       # VM templates
-    ├── variables.tofu       # Input variables
-    └── vms.tofu             # Virtual machines
+    ├── ansible.tofu          Ansible OpenTofu configuration
+    ├── images.tofu           OS images
+    ├── main.tofu             OpenTofu and provider configuration
+    ├── templates.tofu        VM templates
+    ├── variables.tofu        Input variables
+    └── vms.tofu              Virtual machines
 ```
+<!-- TODO Add frequently used commands, and proxmox setup instructions -->
