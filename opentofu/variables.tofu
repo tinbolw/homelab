@@ -1,8 +1,12 @@
-variable "virtual_environment_endpoint" {
+variable "pve_node_name" {
   type = string
 }
 
-variable "virtual_environment_api_token" {
+variable "pve_endpoint" {
+  type = string
+}
+
+variable "pve_api_token" {
   type      = string
   sensitive = true
 }

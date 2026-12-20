@@ -1,5 +1,5 @@
 resource "proxmox_download_file" "debian" {
-  node_name    = "jitserver"
+  node_name    = var.pve_node_name
   datastore_id = "local"
   content_type = "import"
 
@@ -7,7 +7,7 @@ resource "proxmox_download_file" "debian" {
 }
 
 resource "proxmox_download_file" "alpine" {
-  node_name    = "jitserver"
+  node_name    = var.pve_node_name
   datastore_id = "local"
   content_type = "import"
 

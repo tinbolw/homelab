@@ -1,6 +1,6 @@
 resource "proxmox_virtual_environment_vm" "debian" {
   name       = "debian-13-genericcloud-amd64"
-  node_name  = "jitserver"
+  node_name  = var.pve_node_name
   vm_id      = 9000
   template   = true
   started    = false
@@ -47,7 +47,7 @@ resource "proxmox_virtual_environment_vm" "debian" {
 
 resource "proxmox_virtual_environment_vm" "alpine" {
   name       = "alpine-3.25-x86-64-cloudinit"
-  node_name  = "jitserver"
+  node_name  = var.pve_node_name
   vm_id      = 9001
   template   = true
   started    = false

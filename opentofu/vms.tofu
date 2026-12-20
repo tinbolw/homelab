@@ -20,7 +20,7 @@ locals {
 }
 
 resource "proxmox_virtual_environment_file" "debian_vendor_data" {
-  node_name    = "jitserver"
+  node_name    = var.pve_node_name
   datastore_id = "local"
   content_type = "snippets"
 
@@ -38,7 +38,7 @@ resource "proxmox_virtual_environment_file" "debian_vendor_data" {
 }
 
 resource "proxmox_virtual_environment_file" "alpine_vendor_data" {
-  node_name    = "jitserver"
+  node_name    = var.pve_node_name
   datastore_id = "local"
   content_type = "snippets"
 
@@ -60,7 +60,7 @@ resource "proxmox_virtual_environment_vm" "vm" {
   for_each = local.vms
 
   name      = each.key
-  node_name = "jitserver"
+  node_name = var.pve_node_name
   vm_id     = each.value.vm_id
   started   = true
 
