@@ -1,6 +1,6 @@
 locals {
   host_groups = {
-    for name, vm in local.debian-vms : name => concat(["debian"], try(vm.groups, []))
+    for name, vm in local.vms : name => concat([vm.os], try(vm.groups, []))
   }
   ansible_groups = toset(flatten(values(local.host_groups)))
 }
@@ -12,7 +12,7 @@ resource "local_file" "ansible_inventory" {
   content = yamlencode({
     all = {
       hosts = {
-        for name, vm in local.debian-vms : name => {
+        for name, vm in local.vms : name => {
           ansible_host = vm.ip
           ansible_user = var.vm_username
         }
