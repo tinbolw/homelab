@@ -7,16 +7,16 @@ variable "virtual_environment_api_token" {
   sensitive = true
 }
 
-variable "debian_username" {
+variable "vm_username" {
   type = string
 }
 
-variable "debian_password" {
+variable "vm_password" {
   type      = string
   sensitive = true
 }
 
-variable "debian_ssh_public_keys" {
+variable "vm_ssh_public_keys" {
   type    = list(string)
   default = []
 }

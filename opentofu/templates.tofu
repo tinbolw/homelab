@@ -17,9 +17,9 @@ resource "proxmox_virtual_environment_vm" "debian" {
     }
 
     user_account {
-      username = var.debian_username
-      password = var.debian_password
-      keys     = var.debian_ssh_public_keys
+      username = var.vm_username
+      password = var.vm_password
+      keys     = var.vm_ssh_public_keys
     }
   }
 

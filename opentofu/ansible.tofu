@@ -14,7 +14,7 @@ resource "local_file" "ansible_inventory" {
       hosts = {
         for name, vm in local.debian-vms : name => {
           ansible_host = vm.ip
-          ansible_user = var.debian_username
+          ansible_user = var.vm_username
         }
       }
       children = {
