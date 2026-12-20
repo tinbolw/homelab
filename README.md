@@ -17,4 +17,4 @@ homelab/
     ├── variables.tofu        Input variables
     └── vms.tofu              Virtual machines
 ```
-<!-- TODO Add frequently used commands, and proxmox setup instructions -->
+<!-- TODO Add frequently used commands, and proxmox setup instructions (adding terraform user, enabling snippets, etc) -->
