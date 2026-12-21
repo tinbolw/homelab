@@ -40,6 +40,7 @@ resource "proxmox_virtual_environment_vm" "vm" {
   node_name = var.pve_node_name
   vm_id     = each.value.vm_id
   started   = true
+  on_boot = false
 
   agent {
     enabled = true
