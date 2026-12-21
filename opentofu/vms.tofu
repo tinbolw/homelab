@@ -10,7 +10,7 @@ locals {
     test-opentofu-debian = {
       os    = "debian"
       vm_id = 150
-      ip    = "192.168.0.221"
+      ip    = "192.168.0.201"
     }
   }
 }
