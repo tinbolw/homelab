@@ -1,0 +1,7 @@
+---
+host_packages:
+  - btop
+  - jq
+  - ncdu
+
+docker_enabled: true
