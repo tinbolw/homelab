@@ -4,14 +4,10 @@ locals {
       template_id         = proxmox_virtual_environment_vm.debian.vm_id
       vendor_data_file_id = proxmox_virtual_environment_file.debian_vendor_data.id
     }
-    alpine = {
-      template_id         = proxmox_virtual_environment_vm.alpine.vm_id
-      vendor_data_file_id = proxmox_virtual_environment_file.alpine_vendor_data.id
-    }
   }
 
   vms = {
-    test-opentofu = {
+    test-opentofu-debian = {
       os    = "debian"
       vm_id = 150
       ip    = "192.168.0.221"
@@ -33,25 +29,6 @@ resource "proxmox_virtual_environment_file" "debian_vendor_data" {
         - qemu-guest-agent
       runcmd:
         - [systemctl, enable, --now, qemu-guest-agent.service]
-    YAML
-  }
-}
-
-resource "proxmox_virtual_environment_file" "alpine_vendor_data" {
-  node_name    = var.pve_node_name
-  datastore_id = "local"
-  content_type = "snippets"
-
-  source_raw {
-    file_name = "alpine-vendor-data.yaml"
-    data      = <<-YAML
-      #cloud-config
-      package_update: true
-      packages:
-        - qemu-guest-agent
-      runcmd:
-        - [rc-update, add, qemu-guest-agent, default]
-        - [rc-service, qemu-guest-agent, start]
     YAML
   }
 }
