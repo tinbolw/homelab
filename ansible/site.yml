@@ -15,3 +15,5 @@
 
   roles:
     - global
+    - role: docker
+      when: docker_enabled | default(false)
