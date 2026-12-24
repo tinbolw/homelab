@@ -33,6 +33,10 @@
 		"ghcr.io/devcontainers/features/nix:1": {
 			"packages": "nixd,nixfmt"
 		}
-	}
+	},
+	"runArgs": [
+		"--device=/dev/kvm",
+		"--group-add=keep-groups"
+	]
 	// "postStartCommand": "tmux"
 }
