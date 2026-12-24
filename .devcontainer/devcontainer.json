@@ -8,12 +8,15 @@
 			"settings": {
 				"ansible.validation.enabled": true,
 				"ansible.validation.lint.enabled": true,
-				"ansible.validation.lint.path": "/usr/bin/ansible-lint"
+				"ansible.validation.lint.path": "/usr/bin/ansible-lint",
+				"nix.enableLanguageServer": true,
+				"nix.serverPath": "nixd"
 			},
 			"extensions": [
 				"openai.chatgpt",
 				"OpenTofu.vscode-opentofu",
-				"redhat.ansible"
+				"redhat.ansible",
+				"jnoortheen.nix-ide"
 			]
 		}
 	},
@@ -25,6 +28,11 @@
 	},
 	"postCreateCommand": {
 		"install-codex": "curl -fsSL https://chatgpt.com/codex/install.sh | sh"
+	},
+	"features": {
+		"ghcr.io/devcontainers/features/nix:1": {
+			"packages": "nixd"
+		}
 	}
 	// "postStartCommand": "tmux"
 }
