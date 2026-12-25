@@ -17,40 +17,42 @@ Copy SSH ID to Proxmox node
 ```bash
 ssh-copy-id root@<proxmox>
 ```
-Enable snippets on the Proxmox server
+
 ## Usage
+
+### Make
+
+```bash
+homelab $ make build-nixos-image                # Build NixOS QCOW2 template image
+homelab $ make provision                        # Apply OpenTofu VM configuration
+homelab $ make configure-nixos                  # Apply NixOS configuration to all VMs
+homelab $ make configure-nixos HOST=<hostname>  # Apply NixOS configuration to specific VM
+homelab $ make deploy                           # TODO
+```
 
 ### OpenTofu
 
 ```bash
-opentofu $ tofu init # Initialize providers
-opentofu $ tofu validate # Validate the configuration
-opentofu $ tofu plan # Preview infrastructure changes
-opentofu $ tofu apply # Apply changes and generate the Ansible inventory
+opentofu $ tofu init      # Initialize providers
+opentofu $ tofu validate  # Validate the configuration
+opentofu $ tofu plan      # Preview infrastructure changes
+opentofu $ tofu apply     # Apply changes
 ```
 
-### Ansible
-
-```bash
-ansible $ ansible-inventory --graph # Show inventory groups and hosts
-ansible $ ansible all -m ping # Check connectivity to all hosts
-ansible $ ansible-playbook site.yml --check # Preview configuration changes
-ansible $ ansible-playbook site.yml # Apply the configuration to all hosts
-```
 
 ## Repository layout
 
 ```text
 homelab/
-├── ansible/
-│   ├── group_vars/           Group-specific variables
-│   ├── host_vars/            Host-specific variables
-│   ├── roles/                Reusable configuration
+├── nixos/
+│   ├── flake.nix
+│   ├── hosts/          Host-specific configuration
+│   └── modules/        Reusable configuration
+│       └── common/     Global configuration
 └── opentofu/
-    ├── ansible.tofu          Ansible OpenTofu configuration
-    ├── images.tofu           OS images
-    ├── main.tofu             OpenTofu and provider configuration
-    ├── templates.tofu        VM templates
-    ├── variables.tofu        Input variables
-    └── vms.tofu              Virtual machines
+    ├── images.tofu     OS images
+    ├── main.tofu       OpenTofu configuration
+    ├── templates.tofu  VM templates
+    ├── variables.tofu  Input variables
+    └── vms.tofu        Virtual machines
 ```
