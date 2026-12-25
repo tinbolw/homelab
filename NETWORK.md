@@ -2,7 +2,7 @@
 Infrastructure that is declaratively managed
 | Host | IP End (201-254 inclusive, increasing) |
 | -------- | -------- |
-| test-opentofu         | 201         |
+| test-opentofu-nixos         | 201         |
 ## Other
 | Host | IP End (201-254 inclusive, decreasing) |
 | -------- | -------- |
