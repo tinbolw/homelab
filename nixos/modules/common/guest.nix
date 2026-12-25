@@ -1,10 +1,7 @@
 { modulesPath, ... }:
 {
-  imports = [
-    (modulesPath + "/profiles/qemu-guest.nix")
-    ./common.nix
-    ./network.nix
-  ];
+  imports = [ (modulesPath + "/profiles/qemu-guest.nix") ];
+  services.qemuGuest.enable = true;
 
   # Proxmox presents the first VirtIO SCSI disk as /dev/sda.
   boot.loader.grub.device = "/dev/sda";

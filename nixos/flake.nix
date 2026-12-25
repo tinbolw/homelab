@@ -6,16 +6,18 @@
     { nixpkgs, ... }:
     let
       system = "x86_64-linux";
-      template = nixpkgs.lib.nixosSystem {
-        inherit system;
-        modules = [ ./template.nix ];
-      };
+      mkGuest =
+        modules:
+        nixpkgs.lib.nixosSystem {
+          inherit system;
+          modules = [ ./modules/common ] ++ modules;
+        };
+      template = mkGuest [ ];
     in
     {
-      nixosConfigurations.template = template;
-      nixosConfigurations.test-opentofu-nixos = nixpkgs.lib.nixosSystem {
-        inherit system;
-        modules = [ ./hosts/test-opentofu-nixos/configuration.nix ];
+      nixosConfigurations = {
+        inherit template;
+        test-opentofu-nixos = mkGuest [ ./hosts/test-opentofu-nixos/configuration.nix ];
       };
       packages.${system}.qcow2 = import "${nixpkgs}/nixos/lib/make-disk-image.nix" {
         inherit (template) config pkgs;
