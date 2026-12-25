@@ -42,15 +42,5 @@ override.tofu.json
 .terraformrc
 terraform.rc
 
-# Ansible
-# The default root path for Ansible config files on the controller
-.ansible/
-
-# Retry files generated for failed Ansible playbook runs
-*.retry
-
-# Generated Ansible inventory
-/ansible/inventory.yml
-
 # NixOS
 /build/

@@ -1,9 +1,5 @@
 terraform {
   required_providers {
-    local = {
-      source  = "hashicorp/local"
-      version = "~> 2.5"
-    }
     proxmox = {
       source  = "bpg/proxmox"
       version = "~> 0.126.0" # x-release-please-version

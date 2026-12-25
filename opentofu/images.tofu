@@ -1,11 +1,3 @@
-resource "proxmox_download_file" "debian" {
-  node_name    = var.pve_node_name
-  datastore_id = "local"
-  content_type = "import"
-
-  url = "https://cloud.debian.org/images/cloud/trixie/latest/debian-13-genericcloud-amd64.qcow2"
-}
-
 locals {
   nixos_image_path = "${path.module}/../build/nixos-image/nixos-template.qcow2"
 }

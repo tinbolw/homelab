@@ -1,8 +1,0 @@
----
-global_packages:
-  - curl
-  - git
-  - htop
-  - vim
-  - unzip
-  - ca-certificates
