@@ -4,6 +4,10 @@ locals {
       vm_id = 151
       ip    = "192.168.0.201"
     }
+    test-opentofu-nginx = {
+      vm_id = 152
+      ip    = "192.168.0.202"
+    }
   }
 }
 
