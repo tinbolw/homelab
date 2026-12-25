@@ -24,10 +24,10 @@ ssh-copy-id root@<proxmox>
 
 ```bash
 homelab $ make build-nixos-image                # Build NixOS QCOW2 template image
-homelab $ make provision                        # Apply OpenTofu VM configuration
+homelab $ make provision                        # build-nixos-image, and apply OpenTofu VM configuration
 homelab $ make configure-nixos                  # Apply NixOS configuration to all VMs
 homelab $ make configure-nixos HOST=<hostname>  # Apply NixOS configuration to specific VM
-homelab $ make deploy                           # TODO
+homelab $ make deploy                           # build-nixos-image, provision, and configure-nixos
 ```
 
 ### OpenTofu
