@@ -1,6 +1,8 @@
 #!/bin/sh
 set -eu
 
+export NIX_SSHOPTS="${NIX_SSHOPTS:+$NIX_SSHOPTS }-o StrictHostKeyChecking=accept-new"
+
 action=$1
 hosts=${HOST:-}
 
@@ -51,6 +53,5 @@ for host in $hosts; do
     nixos-rebuild "$action" \
         --flake "path:./nixos#$host" \
         --target-host "$target" \
-        --build-host "$target" \
         --sudo
 done
