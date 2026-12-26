@@ -4,6 +4,7 @@ Infrastructure that is declaratively managed
 | -------- | -------- |
 | test-opentofu-nixos         | 201         |
 | test-opentofu-nginx         | 202         |
+| test-opentofu-nixos2         | 203         |
 ## Other
 | Host | IP End (201-254 inclusive, decreasing) |
 | -------- | -------- |

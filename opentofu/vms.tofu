@@ -8,6 +8,10 @@ locals {
       vm_id = 152
       ip    = "192.168.0.202"
     }
+    test-opentofu-nixos2 = {
+      vm_id = 153
+      ip    = "192.168.0.203"
+    }
   }
 }
 
