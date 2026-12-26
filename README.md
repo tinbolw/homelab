@@ -1,12 +1,31 @@
 # Homelab
+Homelab infrastructure as code
+
 > [!NOTE]
-> WIP as I test out infrastructure-as-code and migrate my existing homelab.
+> WIP as I test out IaC and migrate my existing homelab.
 ## Setup
 Create an API Token on the Proxmox server
 ```bash
 pveum user add terraform@pve
 
-pveum role add Terraform -privs "VM.PowerMgmt,VM.GuestAgent.Unrestricted,Sys.Audit,Sys.AccessNetwork,VM.Config.Cloudinit,VM.Replicate,Pool.Allocate,SDN.Audit,Realm.Allocate,SDN.Use,Mapping.Modify,VM.Config.Memory,VM.GuestAgent.FileSystemMgmt,VM.Allocate,SDN.Allocate,VM.Console,VM.Clone,VM.Backup,Datastore.AllocateTemplate,VM.Snapshot,VM.Config.Network,Sys.Modify,VM.Snapshot.Rollback,VM.Config.Disk,Datastore.Allocate,VM.Config.CPU,VM.Config.CDROM,Group.Allocate,Datastore.Audit,VM.Migrate,VM.GuestAgent.FileWrite,Mapping.Use,Datastore.AllocateSpace,Sys.Syslog,VM.Config.Options,Pool.Audit,User.Modify,VM.Config.HWType,VM.Audit,Sys.PowerMgmt,VM.GuestAgent.Audit,Mapping.Audit,VM.GuestAgent.FileRead,Permissions.Modify"
+pveum role add Terraform -privs "\
+    Datastore.Allocate,\
+    Datastore.AllocateSpace,\
+    Datastore.AllocateTemplate,\
+    SDN.Use,\
+    VM.Allocate,\
+    VM.Audit,\
+    VM.Clone,\
+    VM.Config.CDROM,\
+    VM.Config.CPU,\
+    VM.Config.Cloudinit,\
+    VM.Config.Disk,\
+    VM.Config.HWType,\
+    VM.Config.Memory,\
+    VM.Config.Network,\
+    VM.Config.Options,\
+    VM.GuestAgent.Audit,\
+    VM.PowerMgmt"
 
 pveum aclmod / -user terraform@pve -role Terraform
 
