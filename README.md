@@ -33,12 +33,13 @@ homelab $ make deploy                           # build-nixos-image, provision, 
 ### OpenTofu
 
 ```bash
-opentofu $ tofu init      # Initialize providers
-opentofu $ tofu validate  # Validate the configuration
-opentofu $ tofu plan      # Preview infrastructure changes
-opentofu $ tofu apply     # Apply changes
+opentofu $ tofu init                                                                           # Initialize providers
+opentofu $ tofu validate                                                                       # Validate the configuration
+opentofu $ tofu plan                                                                           # Preview infrastructure changes
+opentofu $ tofu apply                                                                          # Apply changes
+opentofu $ tofu destroy -target=proxmox_virtual_environment_vm.nixos                           # Destroy all cloned NixOS VMs
+opentofu $ tofu destroy -target='proxmox_virtual_environment_vm.nixos["test-opentofu-nginx"]'  # Destroy the NGINX VM
 ```
-
 
 ## Repository layout
 
