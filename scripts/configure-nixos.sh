@@ -28,10 +28,20 @@ plan_output=$(tofu -chdir=opentofu plan -input=false -detailed-exitcode) || {
 }
 unset plan_output
 
+if [ -n "$selected_host" ]; then
+    set -- "$selected_host"
+fi
+
+# Validate the entire selection against one applied inventory before rebuilding.
 addresses=$(tofu -chdir=opentofu output -json nixos_addresses)
+for host in "$@"; do
+    if ! printf '%s' "$addresses" | jq -e --arg host "$host" '.[$host] | strings | test("\\S")' >/dev/null; then
+        echo "Missing or blank applied address for $host" >&2
+        exit 1
+    fi
+done
 
 for host in "$@"; do
-    [ -z "$selected_host" ] || [ "$host" = "$selected_host" ] || continue
     ip=$(printf '%s' "$addresses" | jq -er --arg host "$host" '.[$host]')
     target="tinbolw@$ip"
 
