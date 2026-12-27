@@ -32,11 +32,6 @@ pveum aclmod / -user terraform@pve -role Terraform
 pveum user token add terraform@pve provider --privsep=0
 ```
 
-Copy SSH ID to Proxmox node
-```bash
-ssh-copy-id root@<proxmox>
-```
-
 ## Usage
 
 ### Make
