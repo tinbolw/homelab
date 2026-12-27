@@ -1,4 +1,4 @@
-.PHONY: provision deploy build-nixos-image configure-nixos
+.PHONY: provision deploy build-nixos-image configure-nixos check-declared-nixos-hosts check-managed-nixos-hosts
 
 build-nixos-image:
 	mkdir -p build
@@ -6,12 +6,21 @@ build-nixos-image:
 		'path:./nixos#qcow2' --out-link build/nixos-image
 	test -f build/nixos-image/nixos-template.qcow2
 
-provision: build-nixos-image
+provision:
 	tofu -chdir=opentofu apply
 
+check-declared-nixos-hosts:
+	@sh scripts/check-declared-nixos-hosts.sh
+
+check-managed-nixos-hosts:
+	@sh scripts/check-managed-nixos-hosts.sh
+
 ACTION ?= switch
-configure-nixos:
+.NOTPARALLEL: configure-nixos
+configure-nixos: check-declared-nixos-hosts check-managed-nixos-hosts
 	@sh scripts/configure-nixos.sh "$(ACTION)"
 
-deploy: provision
+deploy: build-nixos-image
+	$(MAKE) check-declared-nixos-hosts
+	$(MAKE) provision
 	$(MAKE) configure-nixos
