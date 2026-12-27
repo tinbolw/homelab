@@ -31,6 +31,7 @@ pveum aclmod / -user terraform@pve -role Terraform
 
 pveum user token add terraform@pve provider --privsep=0
 ```
+Fill out [`terraform.tfvars.example`](opentofu/terraform.tfvars.example).
 
 ## Usage
 
