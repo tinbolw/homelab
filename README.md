@@ -38,9 +38,9 @@ pveum user token add terraform@pve provider --privsep=0
 
 ```bash
 homelab $ make build-nixos-image                # Build NixOS QCOW2 template image
-homelab $ make provision                        # build-nixos-image, and apply OpenTofu VM configuration
+homelab $ make provision                        # Apply OpenTofu VM configuration
 homelab $ make configure-nixos                  # Apply NixOS configuration to all VMs
-homelab $ make configure-nixos HOST=<hostname>  # Apply NixOS configuration to specific VM
+homelab $ make configure-nixos HOST=<hostname>  # Apply NixOS configuration to a specific VM
 homelab $ make deploy                           # build-nixos-image, provision, and configure-nixos
 ```
 
@@ -63,11 +63,13 @@ homelab/
 │   ├── flake.nix
 │   ├── hosts/          Host-specific configuration
 │   └── modules/        Reusable configuration
-│       └── common/     Global configuration
-└── opentofu/
-    ├── images.tofu     OS images
-    ├── main.tofu       OpenTofu configuration
-    ├── templates.tofu  VM templates
-    ├── variables.tofu  Input variables
-    └── vms.tofu        Virtual machines
+│       ├── common/     Global configuration
+│       └── programs/
+├── opentofu/
+│   ├── images.tofu     OS images
+│   ├── main.tofu       OpenTofu configuration
+│   ├── templates.tofu  VM templates
+│   ├── variables.tofu  Input variables
+│   └── vms.tofu        Virtual machines
+└── scripts/            Helper scripts
 ```
