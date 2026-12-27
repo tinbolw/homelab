@@ -28,3 +28,17 @@ if [ "$#" -eq 0 ]; then
     echo "No NixOS hosts to configure"
     exit 0
 fi
+
+# Check output names without evaluating each guest's system configuration.
+outputs=$(nix --extra-experimental-features 'nix-command flakes' eval --json \
+    'path:./nixos#nixosConfigurations' --apply builtins.attrNames)
+for host in "$@"; do
+    if [ "$host" = template ]; then
+        echo "nixosConfigurations.template is reserved for the image" >&2
+        exit 1
+    fi
+    if ! printf '%s' "$outputs" | jq -e --arg host "$host" 'index($host) != null' >/dev/null; then
+        echo "Missing flake output: nixosConfigurations.$host" >&2
+        exit 1
+    fi
+done
