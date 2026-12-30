@@ -27,7 +27,7 @@
 	},
 	"features": {
 		"ghcr.io/devcontainers/features/nix:1": {
-			"packages": "nixd,nixfmt,nixos-rebuild"
+			"packages": "nixd,nixfmt,nixos-rebuild,sops"
 		}
 	},
 	"runArgs": [
