@@ -32,7 +32,8 @@
 	},
 	"runArgs": [
 		"--device=/dev/kvm",
-		"--group-add=keep-groups"
+		"--group-add=keep-groups",
+		"--userns=keep-id:uid=1000,gid=1000"
 	]
 	// "postStartCommand": "tmux"
 }

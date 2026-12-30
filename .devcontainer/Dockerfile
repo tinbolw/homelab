@@ -16,3 +16,5 @@ RUN install -d -m 0755 /etc/apt/keyrings \
     && apt-get install -y --no-install-recommends tofu \
     && tofu version \
     && rm -rf /var/lib/apt/lists/*
+    
+RUN mkdir -p /etc/nix && echo "sandbox = false" >> /etc/nix/nix.conf
