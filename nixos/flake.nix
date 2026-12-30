@@ -17,9 +17,7 @@
     {
       nixosConfigurations = {
         inherit template;
-        test-opentofu-nixos = mkGuest [ ./hosts/test-opentofu-nixos/configuration.nix ];
-        test-opentofu-nginx = mkGuest [ ./hosts/test-opentofu-nginx/configuration.nix ];
-        test-opentofu-nixos2 = mkGuest [ ./hosts/test-opentofu-nixos2/configuration.nix ];
+        postgresql = mkGuest [ ./hosts/postgresql/configuration.nix ];
       };
       packages.${system}.qcow2 = import "${nixpkgs}/nixos/lib/make-disk-image.nix" {
         inherit (template) config pkgs;

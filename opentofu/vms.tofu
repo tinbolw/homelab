@@ -1,16 +1,8 @@
 locals {
   nixos_hosts = {
-    test-opentofu-nixos = {
-      vm_id = 151
+    postgresql = {
+      vm_id = 201
       ip    = "192.168.0.201"
-    }
-    test-opentofu-nginx = {
-      vm_id = 152
-      ip    = "192.168.0.202"
-    }
-    test-opentofu-nixos2 = {
-      vm_id = 153
-      ip    = "192.168.0.203"
     }
   }
 }
