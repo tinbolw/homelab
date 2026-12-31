@@ -23,6 +23,7 @@ configure-nixos: check-declared-nixos-hosts check-managed-nixos-hosts
 deploy: build-nixos-image
 	$(MAKE) check-declared-nixos-hosts
 	$(MAKE) provision
+	$(MAKE) generate-sops-yaml
 	$(MAKE) configure-nixos
 
 generate-sops-yaml: check-managed-nixos-hosts

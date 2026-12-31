@@ -16,7 +16,7 @@ addresses=$(tofu -chdir=opentofu output -json nixos_addresses)
 hosts=$(printf '%s\n' "$addresses" | jq -er 'to_entries[] | "\(.key)\t\(.value)"')
 
 while IFS=$'\t' read -r host ip; do
-  host_key=$(ssh -n "tinbolw@$ip" "cat /etc/ssh/ssh_host_ed25519_key.pub")
+  host_key=$(ssh -n -o StrictHostKeyChecking=accept-new "tinbolw@$ip" "cat /etc/ssh/ssh_host_ed25519_key.pub")
   age=$(printf '%s\n' "$host_key" | ssh-to-age)
   keys+=$'\n'"  - &$host $age"
 
