@@ -27,7 +27,8 @@
 	},
 	"features": {
 		"ghcr.io/devcontainers/features/nix:1": {
-			"packages": "nixd,nixfmt,nixos-rebuild,sops,ssh-to-age"
+			"useAttributePath": true,
+			"packages": "nixd,nixfmt,nixos-rebuild,sops,ssh-to-age,age"
 		}
 	},
 	"runArgs": [
