@@ -62,6 +62,8 @@ opentofu $ sops exec-env secrets.yaml 'tofu destroy -target=proxmox_virtual_envi
 opentofu $ sops exec-env secrets.yaml "tofu destroy -target='proxmox_virtual_environment_vm.nixos[\"test-opentofu-nginx\"]'" # Destroy the NGINX VM
 ```
 ### Secrets
+> [!IMPORTANT]
+> Add `age` keys to [`generate-sops-yaml.sh`](scripts/generate-sops-yaml.sh), not manually to .sops.yaml
 ```bash
 sops updatekeys path/to/secrets.yaml  # Update secrets after VM or key changes
 ```
