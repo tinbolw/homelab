@@ -36,6 +36,8 @@ Generate an `age` key for the dev container, and optionally for a backup host.
 devcontainer $ age-keygen -o ~/.config/sops/age/keys.txt
 ```
 
+From a trusted host, add the new `age` key to [`generate-sops-yaml.sh`](scripts/generate-sops-yaml.sh), and the new host's SSH key to [`users.nix`](nixos/modules/common/users.nix)
+
 ## Usage
 
 ### Make
