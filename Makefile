@@ -1,4 +1,4 @@
-.PHONY: provision deploy build-nixos-image configure-nixos check-declared-nixos-hosts check-managed-nixos-hosts generate-sops-yaml
+.PHONY: provision deploy build-nixos-image configure-nixos check-declared-nixos-hosts check-managed-nixos-hosts generate-sops-yaml update-keys
 
 build-nixos-image:
 	mkdir -p build
@@ -28,3 +28,6 @@ deploy: build-nixos-image
 
 generate-sops-yaml: check-managed-nixos-hosts
 	@bash scripts/generate-sops-yaml.sh
+	
+update-keys:
+	find . -type f -name "secrets.yaml" -exec sops updatekeys {} \;
