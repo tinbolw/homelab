@@ -1,4 +1,9 @@
 terraform {
+  backend "pg" {
+    conn_str    = var.pg_conn_str
+    schema_name = "homelab"
+  }
+
   required_providers {
     proxmox = {
       source  = "bpg/proxmox"
