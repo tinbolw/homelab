@@ -10,15 +10,15 @@ provision:
 	sops exec-env --same-process opentofu/secrets.yaml 'tofu -chdir=opentofu apply'
 
 check-declared-nixos-hosts:
-	@sh scripts/check-declared-nixos-hosts.sh
+	@bash scripts/check-declared-nixos-hosts.sh
 
 check-managed-nixos-hosts:
-	@sh scripts/check-managed-nixos-hosts.sh
+	@bash scripts/check-managed-nixos-hosts.sh
 
 ACTION ?= switch
 .NOTPARALLEL: configure-nixos
 configure-nixos: check-declared-nixos-hosts check-managed-nixos-hosts
-	@sh scripts/configure-nixos.sh "$(ACTION)"
+	@bash scripts/configure-nixos.sh "$(ACTION)"
 
 deploy: build-nixos-image
 	$(MAKE) check-declared-nixos-hosts

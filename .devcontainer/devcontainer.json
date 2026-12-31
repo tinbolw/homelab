@@ -24,7 +24,7 @@
 		"CODEX_HOME": "/var/lib/codex"
 	},
 	"postCreateCommand": {
-		"install-codex": "curl -fsSL https://chatgpt.com/codex/install.sh | sh"
+		"install-codex": "curl -fsSL https://chatgpt.com/codex/install.sh | bash"
 	},
 	"features": {
 		"ghcr.io/devcontainers/features/nix:1": {

@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/bin/bash
 set -eu
 
 # Source this file to populate "$@" with all local NixOS host names.
