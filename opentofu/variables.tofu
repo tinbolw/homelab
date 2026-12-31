@@ -1,8 +1,3 @@
-variable "pg_conn_str" {
-  description = "PostgreSQL backend connection string"
-  type        = string
-}
-
 variable "pve_node_name" {
   type = string
 }

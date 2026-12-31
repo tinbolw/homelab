@@ -4,7 +4,7 @@ set -eu
 . ./scripts/nixos-hosts.sh
 
 echo "Checking declared NixOS VMs..."
-declared=$(printf '%s\n' 'jsonencode(local.nixos_hosts)' | tofu -chdir=opentofu console)
+declared=$(printf '%s\n' 'jsonencode(local.nixos_hosts)' | sops exec-env --same-process opentofu/secrets.yaml 'tofu -chdir=opentofu console')
 addresses=$(printf '%s' "$declared" | jq -ce 'fromjson | map_values(.ip)')
 
 for host in "$@"; do

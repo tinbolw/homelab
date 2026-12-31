@@ -17,7 +17,8 @@
 		}
 	},
 	"mounts": [
-		"source=codex-${devcontainerId},target=/var/lib/codex,type=volume"
+		"source=codex-${devcontainerId},target=/var/lib/codex,type=volume",
+		"source=sops-age-${devcontainerId},target=/home/vscode/.config/sops/age,type=volume"
 	],
 	"containerEnv": {
 		"CODEX_HOME": "/var/lib/codex"

@@ -4,7 +4,7 @@ set -eu
 . ./scripts/nixos-hosts.sh
 
 echo "Checking managed VMs in OpenTofu state..."
-resources=$(tofu -chdir=opentofu state list)
+resources=$(sops exec-env --same-process opentofu/secrets.yaml 'tofu -chdir=opentofu state list')
 for host in "$@"; do
     resource="proxmox_virtual_environment_vm.nixos[\"$host\"]"
     if ! printf '%s\n' "$resources" | grep -Fxq "$resource"; then

@@ -32,6 +32,9 @@ pveum aclmod / -user terraform@pve -role Terraform
 pveum user token add terraform@pve provider --privsep=0
 ```
 Fill out [`terraform.tfvars.example`](opentofu/terraform.tfvars.example).
+```bash
+devcontainer $ age-keygen -o ~/.config/sops/age/keys.txt
+```
 
 ## Usage
 
@@ -51,12 +54,12 @@ homelab $ make deploy                           # Build the image, check declara
 ### OpenTofu
 
 ```bash
-opentofu $ tofu init                                                                           # Initialize providers
-opentofu $ tofu validate                                                                       # Validate the configuration
-opentofu $ tofu plan                                                                           # Preview infrastructure changes
-opentofu $ tofu apply                                                                          # Apply changes
-opentofu $ tofu destroy -target=proxmox_virtual_environment_vm.nixos                           # Destroy all cloned NixOS VMs
-opentofu $ tofu destroy -target='proxmox_virtual_environment_vm.nixos["test-opentofu-nginx"]'  # Destroy the NGINX VM
+opentofu $ sops exec-env secrets.yaml 'tofu init'                                                                            # Initialize providers
+opentofu $ sops exec-env secrets.yaml 'tofu validate'                                                                        # Validate the configuration
+opentofu $ sops exec-env secrets.yaml 'tofu plan'                                                                            # Preview infrastructure changes
+opentofu $ sops exec-env secrets.yaml 'tofu apply'                                                                           # Apply changes
+opentofu $ sops exec-env secrets.yaml 'tofu destroy -target=proxmox_virtual_environment_vm.nixos'                            # Destroy all cloned NixOS VMs
+opentofu $ sops exec-env secrets.yaml "tofu destroy -target='proxmox_virtual_environment_vm.nixos[\"test-opentofu-nginx\"]'" # Destroy the NGINX VM
 ```
 ### Secrets
 ```bash
@@ -76,6 +79,7 @@ homelab/
 ├── opentofu/
 │   ├── images.tofu     OS images
 │   ├── main.tofu       OpenTofu configuration
+│   ├── secrets.yaml
 │   ├── templates.tofu  VM templates
 │   ├── variables.tofu  Input variables
 │   └── vms.tofu        Virtual machines

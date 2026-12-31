@@ -7,7 +7,7 @@ build-nixos-image:
 	test -f build/nixos-image/nixos-template.qcow2
 
 provision:
-	tofu -chdir=opentofu apply
+	sops exec-env --same-process opentofu/secrets.yaml 'tofu -chdir=opentofu apply'
 
 check-declared-nixos-hosts:
 	@sh scripts/check-declared-nixos-hosts.sh

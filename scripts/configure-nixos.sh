@@ -16,7 +16,7 @@ esac
 . ./scripts/nixos-hosts.sh
 
 # Require clean plan for consistency
-plan_output=$(tofu -chdir=opentofu plan -input=false -detailed-exitcode) || {
+plan_output=$(sops exec-env --same-process opentofu/secrets.yaml 'tofu -chdir=opentofu plan -input=false -detailed-exitcode') || {
     status=$?
     printf '%s\n' "$plan_output" >&2
     if [ "$status" -eq 2 ]; then
@@ -33,7 +33,7 @@ if [ -n "$selected_host" ]; then
 fi
 
 # Validate the entire selection against one applied inventory before rebuilding.
-addresses=$(tofu -chdir=opentofu output -json nixos_addresses)
+addresses=$(sops exec-env --same-process opentofu/secrets.yaml 'tofu -chdir=opentofu output -json nixos_addresses')
 for host in "$@"; do
     if ! printf '%s' "$addresses" | jq -e --arg host "$host" '.[$host] | strings | test("\\S")' >/dev/null; then
         echo "Missing or blank applied address for $host" >&2
