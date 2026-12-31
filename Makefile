@@ -1,4 +1,4 @@
-.PHONY: provision deploy build-nixos-image configure-nixos check-declared-nixos-hosts check-managed-nixos-hosts
+.PHONY: provision deploy build-nixos-image configure-nixos check-declared-nixos-hosts check-managed-nixos-hosts generate-sops-yaml
 
 build-nixos-image:
 	mkdir -p build
@@ -24,3 +24,6 @@ deploy: build-nixos-image
 	$(MAKE) check-declared-nixos-hosts
 	$(MAKE) provision
 	$(MAKE) configure-nixos
+
+generate-sops-yaml: check-managed-nixos-hosts
+	@bash scripts/generate-sops-yaml.sh
