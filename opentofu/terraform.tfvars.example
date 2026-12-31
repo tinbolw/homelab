@@ -1,4 +1,0 @@
-pve_node_name =
-# Set insecure = true in main.tofu if using local IP
-pve_endpoint  =
-pve_api_token =

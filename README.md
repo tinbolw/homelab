@@ -31,7 +31,7 @@ pveum aclmod / -user terraform@pve -role Terraform
 
 pveum user token add terraform@pve provider --privsep=0
 ```
-Fill out [`terraform.tfvars.example`](opentofu/terraform.tfvars.example).
+Generate an `age` key for the dev container, and optionally for a backup host.
 ```bash
 devcontainer $ age-keygen -o ~/.config/sops/age/keys.txt
 ```
