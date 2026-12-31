@@ -39,10 +39,13 @@ Fill out [`terraform.tfvars.example`](opentofu/terraform.tfvars.example).
 
 ```bash
 homelab $ make build-nixos-image                # Build NixOS QCOW2 template image
+homelab $ make check-declared-nixos-hosts       # Verify each NixOS host has an IP declared in OpenTofu
 homelab $ make provision                        # Apply OpenTofu VM configuration
+homelab $ make check-managed-nixos-hosts        # Verify each NixOS VM exists in OpenTofu state
+homelab $ make generate-sops-yaml               # Regenerate .sops.yaml from user and host keys
 homelab $ make configure-nixos                  # Apply NixOS configuration to all VMs
 homelab $ make configure-nixos HOST=<hostname>  # Apply NixOS configuration to a specific VM
-homelab $ make deploy                           # build-nixos-image, provision, and configure-nixos
+homelab $ make deploy                           # Build the image, check declarations, provision VMs, regenerate .sops.yaml, and configure NixOS
 ```
 
 ### OpenTofu
@@ -54,6 +57,10 @@ opentofu $ tofu plan                                                            
 opentofu $ tofu apply                                                                          # Apply changes
 opentofu $ tofu destroy -target=proxmox_virtual_environment_vm.nixos                           # Destroy all cloned NixOS VMs
 opentofu $ tofu destroy -target='proxmox_virtual_environment_vm.nixos["test-opentofu-nginx"]'  # Destroy the NGINX VM
+```
+### Secrets
+```bash
+sops updatekeys path/to/secrets.yaml  # Update secrets after VM or key changes
 ```
 
 ## Repository layout

@@ -44,3 +44,6 @@ terraform.rc
 
 # NixOS
 /build/
+
+# sops (generated file in Makefile)
+.sops.yaml

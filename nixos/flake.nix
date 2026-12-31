@@ -1,16 +1,26 @@
 {
   description = "Homelab NixOS guest image";
-  inputs.nixpkgs.url = "tarball+https://channels.nixos.org/nixos-26.11/nixexprs.tar.xz";
+  inputs = {
+    nixpkgs.url = "tarball+https://channels.nixos.org/nixos-26.11/nixexprs.tar.xz";
+    sops-nix = {
+      url = "github:Mic92/sops-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+  };
 
   outputs =
-    { nixpkgs, ... }:
+    { nixpkgs, sops-nix, ... }:
     let
       system = "x86_64-linux";
       mkGuest =
         modules:
         nixpkgs.lib.nixosSystem {
           inherit system;
-          modules = [ ./modules/common ] ++ modules;
+          modules = [
+            ./modules/common
+            sops-nix.nixosModules.sops
+          ]
+          ++ modules;
         };
       template = mkGuest [ ];
     in
