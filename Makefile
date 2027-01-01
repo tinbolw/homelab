@@ -3,8 +3,9 @@
 build-nixos-image:
 	mkdir -p build
 	nix --extra-experimental-features 'nix-command flakes' build \
-		'path:./nixos#qcow2' --out-link build/nixos-image
+		'path:./nixos#qcow2' --out-link build/nixos-image --json > build/nixos-image.json
 	test -f build/nixos-image/nixos-template.qcow2
+	jq -e '.[0].drvPath | strings | endswith(".drv")' build/nixos-image.json > /dev/null
 
 provision:
 	sops exec-env --same-process opentofu/secrets.yaml 'tofu -chdir=opentofu apply'
