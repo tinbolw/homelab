@@ -33,8 +33,10 @@
         inherit (template) config pkgs;
         inherit (nixpkgs) lib;
         format = "qcow2";
+        deterministic = true;
+        copyChannel = false;
         diskSize = 8192;
-        partitionTableType = "legacy";
+        partitionTableType = "legacy+gpt";
         baseName = "nixos-template";
       };
     };
