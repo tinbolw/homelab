@@ -32,7 +32,7 @@
       packages.${system}.qcow2 = import "${nixpkgs}/nixos/lib/make-disk-image.nix" {
         inherit (template) config pkgs;
         inherit (nixpkgs) lib;
-        format = "qcow2";
+        format = "qcow2-compressed";
         deterministic = true;
         copyChannel = false;
         diskSize = 8192;
