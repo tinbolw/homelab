@@ -14,7 +14,7 @@ resource "proxmox_virtual_environment_vm" "nixos" {
   node_name = var.pve_node_name
   vm_id     = each.value.vm_id
   started   = true
-  on_boot   = false
+  on_boot   = true
 
   clone {
     vm_id = proxmox_virtual_environment_vm.nixos_template.vm_id
