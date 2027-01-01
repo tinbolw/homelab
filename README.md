@@ -4,7 +4,7 @@ Homelab infrastructure as code
 > [!NOTE]
 > WIP as I test out IaC and migrate my existing homelab.
 ## Setup
-Create an API Token on the Proxmox server
+Create an API Token on the Proxmox server for OpenTofu
 ```bash
 pveum user add terraform@pve
 
@@ -31,12 +31,12 @@ pveum aclmod / -user terraform@pve -role Terraform
 
 pveum user token add terraform@pve provider --privsep=0
 ```
-Generate an `age` key for the dev container, and optionally for a backup host.
+Generate an `age` key for the dev container, and for at least one backup host.
 ```bash
 devcontainer $ age-keygen -o ~/.config/sops/age/keys.txt
 ```
 
-From a trusted host, add the new `age` key to [`generate-sops-yaml.sh`](scripts/generate-sops-yaml.sh), and the new host's SSH key to [`users.nix`](nixos/modules/common/users.nix)
+From a trusted host, add new `age` keys to [`generate-sops-yaml.sh`](scripts/generate-sops-yaml.sh), and any new host SSH keys to [`users.nix`](nixos/modules/common/users.nix). Run `make 
 
 ## Usage
 
@@ -48,6 +48,7 @@ homelab $ make check-declared-nixos-hosts       # Verify each NixOS host has an 
 homelab $ make provision                        # Apply OpenTofu VM configuration
 homelab $ make check-managed-nixos-hosts        # Verify each NixOS VM exists in OpenTofu state
 homelab $ make generate-sops-yaml               # Regenerate .sops.yaml from user and host keys
+homelab $ make update-keys                      # Run 'sops updatekeys' on all 'secrets.yaml' in the repository
 homelab $ make configure-nixos                  # Apply NixOS configuration to all VMs
 homelab $ make configure-nixos HOST=<hostname>  # Apply NixOS configuration to a specific VM
 homelab $ make deploy                           # Build the image, check declarations, provision VMs, regenerate .sops.yaml, and configure NixOS
