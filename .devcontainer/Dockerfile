@@ -1,7 +1,8 @@
 FROM mcr.microsoft.com/devcontainers/base:resolute
 
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends ca-certificates curl gnupg tmux \
+    && apt-get install -y --no-install-recommends ca-certificates curl gnupg python3 tmux \
+    && python3 --version \
     && rm -rf /var/lib/apt/lists/*
 
 RUN install -d -m 0755 /etc/apt/keyrings \

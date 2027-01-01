@@ -12,7 +12,8 @@
 			"extensions": [
 				"openai.chatgpt",
 				"OpenTofu.vscode-opentofu",
-				"jnoortheen.nix-ide"
+				"jnoortheen.nix-ide",
+				"ms-python.python"
 			]
 		}
 	},
