@@ -13,7 +13,8 @@
 				"openai.chatgpt",
 				"OpenTofu.vscode-opentofu",
 				"jnoortheen.nix-ide",
-				"ms-python.python"
+				"ms-python.python",
+				"charliermarsh.ruff"
 			]
 		}
 	},
