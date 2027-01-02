@@ -36,7 +36,7 @@ Generate an `age` key for the dev container, and for at least one backup host.
 devcontainer $ age-keygen -o ~/.config/sops/age/keys.txt
 ```
 
-From a trusted host, add new `age` keys to [`generate-sops-yaml.sh`](scripts/generate-sops-yaml.sh), and any new host SSH keys to [`users.nix`](nixos/modules/common/users.nix). Run `make 
+From a trusted host, add new `age` keys to `TRUSTED_AGE_KEYS` in [`generate-sops-yaml.py`](scripts/generate-sops-yaml.py#L6), and any new host SSH keys to [`users.nix`](nixos/modules/common/users.nix). Run `make generate-sops-yaml` to regenerate `.sops.yaml`.
 
 ## Usage
 
@@ -66,9 +66,10 @@ opentofu $ sops exec-env secrets.yaml "tofu destroy -target='proxmox_virtual_env
 ```
 ### Secrets
 > [!IMPORTANT]
-> Add `age` keys to [`generate-sops-yaml.sh`](scripts/generate-sops-yaml.sh), not manually to .sops.yaml
+> Add `age` keys to `TRUSTED_AGE_KEYS` in [`generate-sops-yaml.py`](scripts/generate-sops-yaml.py#L6). Manual edits to `.sops.yaml` are overwritten when it is regenerated.
 ```bash
-sops updatekeys path/to/secrets.yaml  # Update secrets after VM or key changes
+homelab $ make generate-sops-yaml               # Regenerate .sops.yaml from user and host keys
+homelab $ sops updatekeys path/to/secrets.yaml  # Update secrets after VM or key changes
 ```
 
 ## Repository layout

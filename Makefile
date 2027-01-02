@@ -11,15 +11,15 @@ provision:
 	sops exec-env --same-process opentofu/secrets.yaml 'tofu -chdir=opentofu apply'
 
 check-declared-nixos-hosts:
-	@bash scripts/check-declared-nixos-hosts.sh
+	@python3 scripts/check-declared-nixos-hosts.py
 
 check-managed-nixos-hosts:
-	@bash scripts/check-managed-nixos-hosts.sh
+	@python3 scripts/check-managed-nixos-hosts.py
 
 ACTION ?= switch
 .NOTPARALLEL: configure-nixos
 configure-nixos: check-declared-nixos-hosts check-managed-nixos-hosts
-	@bash scripts/configure-nixos.sh "$(ACTION)"
+	@python3 scripts/configure-nixos.py "$(ACTION)"
 
 deploy: build-nixos-image
 	$(MAKE) check-declared-nixos-hosts
@@ -28,7 +28,7 @@ deploy: build-nixos-image
 	$(MAKE) configure-nixos
 
 generate-sops-yaml: check-managed-nixos-hosts
-	@bash scripts/generate-sops-yaml.sh
+	@python3 scripts/generate-sops-yaml.py
 	
 update-keys:
 	find . -type f -name "secrets.yaml" -exec sops updatekeys {} \;
