@@ -1,9 +1,5 @@
 locals {
   nixos_hosts = {
-    postgresql = {
-      vm_id = 201
-      ip    = "192.168.0.201"
-    }
   }
 }
 

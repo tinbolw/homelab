@@ -2,7 +2,7 @@
 Infrastructure that is declaratively managed
 | Host | IP End (201-254 inclusive, increasing) |
 | -------- | -------- |
-|    postgresql      | 201         |
+|    |          |
 ## Other
 | Host | IP End (201-254 inclusive, decreasing) |
 | -------- | -------- |
